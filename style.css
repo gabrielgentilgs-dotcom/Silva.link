@@ -1,0 +1,511 @@
+
+/* =========================================
+   CONFIGURAÇÃO GERAL
+========================================= */
+
+:root {
+    --fundo-1: #343b48;
+    --fundo-2: #667b91;
+    --vermelho: #e53935;
+    --vermelho-escuro: #b71c1c;
+    --branco: #ffffff;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    min-height: 100%;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding: 30px 18px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #ffffff;
+
+    background: linear-gradient(
+        to bottom,
+        #ff0000 0%,
+        #920000 0%,
+        #7a0000 0%,
+        #520000 45%,
+        #1f0000 75%,
+        #000000 100%
+    );
+    background-attachment: fixed;
+}
+
+/* =========================================
+   CONTAINER PRINCIPAL
+========================================= */
+
+.container {
+    width: 100%;
+    max-width: 430px;
+    margin: 0 auto;
+    padding: 28px 0 18px;
+    text-align: center;
+}
+
+/* =========================================
+   PERFIL E FOTO
+========================================= */
+
+.perfil {
+    margin-bottom: 35px;
+}
+
+.foto {
+    width: 122px;
+    height: 122px;
+    margin: 0 auto 20px;
+    padding: 4px;
+    overflow: hidden;
+    border: none;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.12);
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.24);
+}
+
+.foto-imagem {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.perfil h1 {
+    margin: 0;
+    color: var(--branco);
+    font-size: 25px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    overflow-wrap: anywhere;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.16);
+}
+
+.subtitulo {
+    margin: 10px 0 0;
+    color: rgba(0, 0, 0, 0.83);
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* =========================================
+   LISTA DE BOTÕES
+========================================= */
+
+.buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    width: 100%;
+}
+
+/* =========================================
+   BOTÃO BLOB / GOOEY
+========================================= */
+
+.blob-btn {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 62px;
+    padding: 16px 22px;
+
+    overflow: hidden;
+    border: 2px solid var(--branco);
+    border-radius: 40px;
+
+    background: rgba(255, 255, 255, 0.045);
+    color: var(--branco);
+    text-decoration: none;
+
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.25px;
+
+    box-shadow: 0 5px 14px rgba(0, 204, 255, 0.12);
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        background-color 0.25s ease;
+}
+
+/* Texto sempre acima das bolhas */
+
+.blob-btn .texto {
+    position: relative;
+    z-index: 3;
+    pointer-events: none;
+    display: block;
+    white-space: nowrap;
+    line-height: 1;
+}
+
+/* Área que contém a animação */
+
+.blob-btn__inner {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    overflow: hidden;
+    border-radius: inherit;
+    pointer-events: none;
+}
+
+/* Filtro que cria a união visual das bolhas */
+
+.blob-btn__blobs {
+    position: absolute;
+    inset: -8px;
+    filter: url("#goo");
+}
+
+/* Bolhas vermelhas */
+
+.blob-btn__blob {
+    position: absolute;
+    bottom: -120%;
+    width: 28%;
+    height: 100%;
+    border-radius: 50%;
+    background: var(--vermelho);
+
+    transform: translate3d(0, 0, 0) scale(1.5);
+    transition:
+        bottom 0.55s ease,
+        transform 0.55s ease;
+}
+
+/* Posicionamento independente das quatro bolhas */
+
+.blob-btn__blob:nth-child(1) {
+    left: 0%;
+    transition-delay: 0s;
+}
+
+.blob-btn__blob:nth-child(2) {
+    left: 24%;
+    transition-delay: 0.08s;
+}
+
+.blob-btn__blob:nth-child(3) {
+    left: 49%;
+    transition-delay: 0.16s;
+}
+
+.blob-btn__blob:nth-child(4) {
+    left: 74%;
+    transition-delay: 0.04s;
+}
+
+/* Movimento ao passar o mouse */
+
+.blob-btn:hover .blob-btn__blob,
+.blob-btn:focus-visible .blob-btn__blob {
+    bottom: -5%;
+    transform: translate3d(0, 0, 0) scale(1.6);
+}
+
+.blob-btn:hover,
+.blob-btn:focus-visible {
+    background: var(--vermelho);
+    transform: translateY(-2px);
+    box-shadow: 0 9px 24px rgba(0, 0, 0, 0.22);
+    outline: none;
+}
+
+/* Mantém uma indicação clara de foco pelo teclado */
+
+.blob-btn:focus-visible {
+    outline: 3px solid var(--branco);
+    outline-offset: 4px;
+}
+
+/* =========================================
+   RODAPÉ
+========================================= */
+
+.rodape {
+    margin-top: 38px;
+    padding-top: 8px;
+}
+
+.rodape a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+
+    color: rgba(255, 255, 255, 0.92);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+
+    transition:
+        color 0.2s ease,
+        opacity 0.2s ease;
+}
+
+.rodape a:hover {
+    color: var(--branco);
+    opacity: 0.8;
+}
+
+.rodape-seta {
+    font-size: 15px;
+}
+
+/* =========================================
+   FILTRO SVG INVISÍVEL
+========================================= */
+
+.svg-filtro {
+    position: absolute;
+    width: 0;
+    height: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+/* Corrige um elemento extra fora do grupo de bolhas,
+   caso tenha sido mantido no HTML do Facebook. */
+
+.blob-btn__inner > .blob-btn__blob {
+    display: none;
+}
+
+/* =========================================
+   RESPONSIVIDADE
+========================================= */
+
+@media (max-width: 480px) {
+    body {
+        min-width: 0;
+        padding:
+            max(18px, env(safe-area-inset-top))
+            max(16px, env(safe-area-inset-right))
+            max(18px, env(safe-area-inset-bottom))
+            max(16px, env(safe-area-inset-left));
+    }
+
+    .container {
+        width: 100%;
+        max-width: 400px;
+        padding-top: 18px;
+        padding-bottom: 12px;
+    }
+
+    .foto {
+        width: 112px;
+        height: 112px;
+        margin-bottom: 16px;
+    }
+
+    .perfil h1 {
+        font-size: 23px;
+    }
+
+    .perfil {
+        margin-bottom: 28px;
+    }
+
+    .social-icons {
+        gap: clamp(16px, 6vw, 24px);
+        margin: 18px 0 22px;
+    }
+
+    .social-icons a {
+        width: 32px;
+        height: 32px;
+    }
+
+    .buttons {
+        gap: 15px;
+    }
+
+    .blob-btn {
+        min-height: 58px;
+        font-size: 15px;
+        padding: 14px 18px;
+    }
+
+    .rodape {
+        margin-top: 32px;
+    }
+}
+
+@media (min-width: 481px) {
+    .container {
+        max-width: 470px;
+    }
+}
+
+@media (min-width: 768px) {
+    body {
+        align-items: center;
+        padding: 40px 24px;
+    }
+
+    .container {
+        max-width: 470px;
+        padding: 32px 20px 24px;
+    }
+
+    .foto {
+        width: 136px;
+        height: 136px;
+    }
+
+    .perfil h1 {
+        font-size: 28px;
+    }
+
+    .buttons {
+        gap: 20px;
+    }
+
+    .blob-btn {
+        min-height: 66px;
+        font-size: 17px;
+    }
+}
+
+@media (max-width: 360px) {
+    body {
+        padding-inline: 12px;
+    }
+
+    .foto {
+        width: 96px;
+        height: 96px;
+    }
+
+    .perfil h1 {
+        font-size: 20px;
+    }
+
+    .social-icons {
+        gap: 14px;
+    }
+
+    .blob-btn {
+        min-height: 54px;
+        font-size: 14px;
+    }
+}
+
+@media (max-height: 600px) and (orientation: landscape) {
+    body {
+        align-items: flex-start;
+        padding-block: 14px;
+    }
+
+    .container {
+        max-width: 520px;
+        padding: 12px 16px;
+    }
+
+    .perfil {
+        display: grid;
+        grid-template-columns: 88px minmax(0, 1fr) auto;
+        align-items: center;
+        gap: 16px;
+        margin-bottom: 18px;
+        text-align: left;
+    }
+
+    .foto {
+        width: 88px;
+        height: 88px;
+        margin: 0;
+    }
+
+    .social-icons {
+        flex-wrap: wrap;
+        width: 104px;
+        margin: 0;
+    }
+
+    .buttons {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .blob-btn {
+        min-height: 54px;
+    }
+}
+
+/* Respeita a preferência por menos animações */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+}
+
+
+/* Ícones das redes sociais */
+.social-icons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 24px;
+    margin: 22px 0 28px;
+}
+
+.social-icons a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    background: transparent;
+    border: none;
+    opacity: 0.75;
+    transition:
+        opacity 0.3s ease,
+        transform 0.3s ease,
+        filter 0.3s ease;
+}
+
+/* Animação ao passar o mouse */
+.social-icons a:hover {
+    opacity: 1;
+    transform: translateY(-4px) scale(1.15);
+    filter: brightness(1.4);
+}
+
+.social-icons img {
+    display: block;
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+}
+
+/* Realce também ao navegar pelo teclado */
+.social-icons a:focus-visible {
+    opacity: 1;
+    transform: scale(1.15);
+    outline: 2px solid #FFFFFF;
+    outline-offset: 5px;
+}
